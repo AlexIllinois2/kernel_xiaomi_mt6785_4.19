@@ -17,8 +17,8 @@
 #include <linux/kobject.h>
 
 #include <mtk-srclken-bridge.h>
-#include <mtk-srclken-rc-hw.h>
-#include <mtk-srclken-rc-common.h>
+#include "mtk-srclken-rc-hw.h"
+#include "mtk-srclken-rc-common.h"
 #include <mtk-clkbuf-bridge.h>
 
 #define ADDR_NOT_VALID	0xffff

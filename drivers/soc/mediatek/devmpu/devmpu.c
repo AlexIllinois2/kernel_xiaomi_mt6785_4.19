@@ -16,8 +16,8 @@
 #include <linux/arm-smccc.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <memory/mediatek/emi.h>
-#include <devmpu.h>
-#include <devmpu_emi.h>
+#include "devmpu.h"
+#include "devmpu_emi.h"
 
 #if IS_ENABLED(CONFIG_MTK_DEVMPU_SLOG)
 #define CREATE_TRACE_POINTS

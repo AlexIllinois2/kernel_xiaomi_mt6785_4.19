@@ -6,7 +6,7 @@
 #include <linux/module.h>
 
 #include <mtk_idle.h>
-#include <mtk_idle_internal.h>
+#include "mtk_idle_internal.h"
 #include <mtk_spm_internal.h> /* mtk_idle_cond_check */
 
 #include <mtk_idle_fs/mtk_idle_sysfs.h>

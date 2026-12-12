@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0 */
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/vpu/mt6785/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/vpu/3.0/
 #
 # Copyright (c) 2019 MediaTek Inc.
 #
@@ -8,7 +10,7 @@ ifeq ($(CONFIG_MTK_IOMMU_V2), y)
 ccflags-y += -I$(srctree)/drivers/iommu
 endif
 ifeq ($(CONFIG_MTK_M4U), y)
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/m4u/$(CONFIG_MTK_PLATFORM)/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/m4u/$(subst ",,$(CONFIG_MTK_PLATFORM))/
 endif
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/mt-plat
 

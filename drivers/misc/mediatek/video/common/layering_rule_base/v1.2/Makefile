@@ -1,4 +1,5 @@
 #
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/video/common/layering_rule_base/v1.2/
 # Copyright (C) 2015 MediaTek Inc.
 #
 # This program is free software: you can redistribute it and/or modify

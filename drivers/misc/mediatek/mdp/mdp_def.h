@@ -6,6 +6,9 @@
 #ifndef __MDP_DEF_H__
 #define __MDP_DEF_H__
 
+/* mt6785: cmdq/v3 cmdq_struct.h already provides these types/macros */
+#ifndef MDP_DEF_FROM_CMDQ
+
 #include <linux/kernel.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
@@ -466,5 +469,5 @@ struct cmdqSecCancelTaskResultStruct {
 	uint32_t regValue;
 	uint32_t pc;
 };
-
+#endif /* !MDP_DEF_FROM_CMDQ */
 #endif	/* __MDP_DEF_H__ */

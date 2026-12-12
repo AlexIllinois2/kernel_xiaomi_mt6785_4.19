@@ -35,9 +35,9 @@ endif
 
 ccflags-y += \
 	-I$(PPM_ROOT_DIR)/inc \
-	-I$(srctree)/drivers/misc/mediatek/include/mt-plat/$(CONFIG_MTK_PLATFORM)/include	\
+	-I$(srctree)/drivers/misc/mediatek/include/mt-plat/$(subst ",,$(CONFIG_MTK_PLATFORM))/include	\
 	-I$(srctree)/drivers/misc/mediatek/base/power/include	\
-	-I$(srctree)/drivers/misc/mediatek/base/power/$(CONFIG_MTK_PLATFORM)	\
+	-I$(srctree)/drivers/misc/mediatek/base/power/$(subst ",,$(CONFIG_MTK_PLATFORM))	\
 	-I$(srctree)/drivers/gpu/mediatek/gpufreq/include	\
 	-I$(srctree)/drivers/misc/mediatek/power_throttling       \
 
@@ -76,7 +76,7 @@ else
 ifeq ($(CONFIG_MACH_MT6893),y)
 ccflags-y += -I$(PPM_ROOT_DIR)/src/mach/mt6893
 else
-ccflags-y += -I$(PPM_ROOT_DIR)/src/mach/$(CONFIG_MTK_PLATFORM)
+ccflags-y += -I$(PPM_ROOT_DIR)/src/mach/$(subst ",,$(subst ",,$(CONFIG_MTK_PLATFORM)))
 endif
 endif
 

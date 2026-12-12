@@ -18,9 +18,9 @@
 #include <linux/mfd/mt6397/core.h>
 
 #include <mtk-clkbuf-bridge.h>
-#include <mtk_clkbuf_ctl.h>
+#include "mtk_clkbuf_ctl.h"
 #include "mtk_clkbuf_pmic.h"
-#include <mtk_clkbuf_common.h>
+#include "mtk_clkbuf_common.h"
 #if defined(CONFIG_MTK_UFS_SUPPORT)
 #include "ufs-mtk.h"
 #endif

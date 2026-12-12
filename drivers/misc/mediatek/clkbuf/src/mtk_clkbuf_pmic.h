@@ -13,7 +13,7 @@
 
 #include <linux/list.h>
 
-#include <mtk_clkbuf_common.h>
+#include "mtk_clkbuf_common.h"
 #include <mtk-clkbuf-bridge.h>
 
 enum {

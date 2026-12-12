@@ -6,7 +6,7 @@
 #ifndef __MT6761_DCM_AUTOGEN_H__
 #define __MT6761_DCM_AUTOGEN_H__
 
-#include <mtk_dcm.h>
+#include "mtk_dcm.h"
 
 #if defined(__KERNEL__) && defined(CONFIG_OF)
 extern unsigned long dcm_infracfg_ao_base;

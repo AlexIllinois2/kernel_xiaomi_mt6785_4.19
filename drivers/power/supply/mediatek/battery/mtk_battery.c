@@ -67,7 +67,7 @@
 #include <mt-plat/v1/mtk_battery.h>
 #include <mt-plat/mtk_boot.h>
 
-#include <mtk_gauge_class.h>
+#include "mtk_gauge_class.h"
 #include <mt6359/mtk_gauge.h>
 #include "mtk_battery_internal.h"
 #include <mach/mtk_battery_property.h>

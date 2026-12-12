@@ -33,7 +33,7 @@
 #include <mach/mtk_thermal.h>
 #endif
 #include <mtk_idle.h>
-#include <mtk_idle_internal.h>
+#include "mtk_idle_internal.h"
 #include <mtk_idle_profile.h>
 #include <mtk_spm_reg.h>
 #include <mtk_spm_misc.h>
@@ -57,8 +57,8 @@
 
 #include <mt-plat/mtk_boot.h>
 
-#include <mtk_lp_sysfs.h>
-#include <mtk_lp_kernfs.h>
+#include "mtk_lp_sysfs.h"
+#include "mtk_lp_kernfs.h"
 #include "mtk_idle_sysfs.h"
 
 #define IDLE_GPT GPT4

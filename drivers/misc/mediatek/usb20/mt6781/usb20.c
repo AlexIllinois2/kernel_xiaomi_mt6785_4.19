@@ -12,7 +12,7 @@
 #include <linux/mfd/syscon.h>
 #include <linux/regmap.h>
 
-#include <usb20.h>
+#include "usb20.h"
 #include <musb.h>
 #include <musb_core.h>
 #include <mtk_musb.h>

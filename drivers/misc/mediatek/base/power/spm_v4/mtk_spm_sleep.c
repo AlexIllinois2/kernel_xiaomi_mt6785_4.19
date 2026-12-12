@@ -14,7 +14,7 @@
 #include <asm/setup.h>
 #include <mt-plat/mtk_secure_api.h>
 
-#include <mtk_spm_early_porting.h>
+#include "mtk_spm_early_porting.h"
 
 #ifdef CONFIG_ARM64
 /* TODO: fix */
@@ -68,7 +68,7 @@
 #include <mtk_hps_internal.h>
 #endif
 
-#include <mtk_spm_sleep_internal.h>
+#include "mtk_spm_sleep_internal.h"
 
 static int spm_dormant_sta;
 int spm_ap_mdsrc_req_cnt;

@@ -3,7 +3,7 @@
  * Copyright (C) 2018 MediaTek Inc.
  */
 
-#include <usb20.h>
+#include "usb20.h"
 #include <musb_io.h>
 #include <mtk_musb_reg.h>
 #include <musb_core.h>

@@ -6,6 +6,9 @@
 #ifndef __MDP_COMMON_H__
 #define __MDP_COMMON_H__
 
+/* mt6785: cmdq/v3 cmdq_mdp_common.h provides these; skip the legacy defs */
+#ifndef MDP_DEF_FROM_CMDQ
+
 #include "mdp_def.h"
 #include "mdp_def_ex.h"
 #include "mdp_cmdq_helper_ext.h"
@@ -282,4 +285,5 @@ void cmdq_mdp_platform_function_setting(void);
 
 long cmdq_mdp_get_module_base_VA_MDP_WROT0(void);
 
+#endif /* !MDP_DEF_FROM_CMDQ */
 #endif				/* __MDP_COMMON_H__ */

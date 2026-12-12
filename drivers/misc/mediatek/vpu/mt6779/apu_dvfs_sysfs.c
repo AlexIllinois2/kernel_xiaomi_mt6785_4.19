@@ -9,7 +9,7 @@
 #include <linux/soc/mediatek/mtk-pm-qos.h>
 #include <linux/sysfs.h>
 
-#include <apu_dvfs.h>
+#include "apu_dvfs.h"
 
 static struct mtk_pm_qos_request dvfs_vvpu_opp_req;
 static struct mtk_pm_qos_request dvfs_vvpu2_opp_req;

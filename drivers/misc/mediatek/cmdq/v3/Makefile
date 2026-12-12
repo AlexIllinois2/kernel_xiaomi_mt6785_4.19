@@ -17,25 +17,29 @@ MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM))
 
 ccflags-$(CONFIG_MACH_MT6768) += -DCMDQ_MDP_ENABLE_SPR
 ifneq ($(filter mt6768,$(shell echo $(MTK_PLATFORM)|tr A-Z a-z)),)
-ccflags-y += -DCMDQ_MDP_ENABLE_SPR
+subdir-ccflags-y += -DCMDQ_MDP_ENABLE_SPR
 endif
 
 ifneq ($(filter mt6785,$(shell echo $(MTK_PLATFORM)|tr A-Z a-z)),)
 #ccflags-y += -DPMQOS_VERSION2
-ccflags-y += -DMDP_MMPATH
-ccflags-y += -DCMDQ_MDP_ENABLE_SPR
+subdir-ccflags-y += -DMDP_MMPATH
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/cmdq/v3/mt6785
+subdir-ccflags-y += -DMDP_DEF_FROM_CMDQ
+subdir-ccflags-y += -DCMDQ_MDP_ENABLE_SPR
 ifeq ($(CONFIG_MTK_DEVAPC),y)
-ccflags-y += -DCMDQ_DEVAPC
+subdir-ccflags-y += -DCMDQ_DEVAPC
 endif
 endif
 
 ifneq ($(filter mt6779,$(shell echo $(MTK_PLATFORM)|tr A-Z a-z)),)
-ccflags-y += -DPMQOS_VERSION2
-ccflags-y += -DMDP_MMPATH
-ccflags-y += -DCMDQ_MDP_ENABLE_SPR
+subdir-ccflags-y += -DPMQOS_VERSION2
+subdir-ccflags-y += -DMDP_MMPATH
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/cmdq/v3/mt6785
+subdir-ccflags-y += -DMDP_DEF_FROM_CMDQ
+subdir-ccflags-y += -DCMDQ_MDP_ENABLE_SPR
 endif
 
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/smi/ \
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/smi/ \
              -I$(srctree)/drivers/misc/mediatek/smi/$(MTK_PLATFORM)/ \
              -I$(srctree)/drivers/misc/mediatek/mmdvfs/ \
              -I$(srctree)/drivers/misc/mediatek/mmp/ \
@@ -46,7 +50,7 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/smi/ \
              -I$(srctree)/drivers/misc/mediatek/cmdq/bridge
 
 ifneq ($(filter mt8168,$(shell echo $(MTK_PLATFORM)|tr A-Z a-z)),)
-ccflags-y += -DCMDQ_TABLET_ENABLE
+subdir-ccflags-y += -DCMDQ_TABLET_ENABLE
 endif
 
 # mdp platform code
@@ -54,15 +58,15 @@ MDP_PLATFORM_DIR=$(srctree)/drivers/misc/mediatek/cmdq/v3/$(MTK_PLATFORM)
 
 platformdir_exists=$(shell if [ -d ${MDP_PLATFORM_DIR} ]; then echo "y"; else echo "n"; fi;)
 ifeq ($(platformdir_exists), y)
-ccflags-y += -I$(MDP_PLATFORM_DIR)/
+subdir-ccflags-y += -I$(MDP_PLATFORM_DIR)/
 else
-ccflags-y += -DCMDQ_COMMON_ENG_SUPPORT
+subdir-ccflags-y += -DCMDQ_COMMON_ENG_SUPPORT
 endif
 
-ccflags-y += -DCMDQ_TEST_PROC
+subdir-ccflags-y += -DCMDQ_TEST_PROC
 ifeq ($(CONFIG_MTK_ENG_BUILD),y)
-ccflags-y += -DCMDQ_PROFILE_LOCK
-ccflags-y += -DCMDQ_DEBUG_LOOP_IRQ
+subdir-ccflags-y += -DCMDQ_PROFILE_LOCK
+subdir-ccflags-y += -DCMDQ_DEBUG_LOOP_IRQ
 endif
 
 # secure path
@@ -75,40 +79,40 @@ ifeq ($(CONFIG_MICROTRUST_TEE_SUPPORT),y)
 include $(srctree)/drivers/tee/teei/Makefile.include
 endif
 
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/cmdq/v3/inc/cmdq_sec_dr \
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/cmdq/v3/inc/cmdq_sec_dr \
              -I$(srctree)/drivers/misc/mediatek/cmdq/v3/inc/cmdq_sec_tl
 
-ccflags-y += -DCMDQ_SECURE_PATH_SUPPORT
+subdir-ccflags-y += -DCMDQ_SECURE_PATH_SUPPORT
 obj-y += cmdq_sec.o
-ccflags-y += -DCMDQ_EVENT_SVP_BACKUP
+subdir-ccflags-y += -DCMDQ_EVENT_SVP_BACKUP
 endif	# end of CONFIG_MTK_SEC_VIDEO_PATH_SUPPORT or CONFIG_MTK_CAM_SECURITY_SUPPORT
 
 ifeq ($(strip $(CONFIG_MTK_TEE_GP_SUPPORT)),y)
-ccflags-y += -DCMDQ_GP_SUPPORT
+subdir-ccflags-y += -DCMDQ_GP_SUPPORT
 endif
 
 ifeq ($(strip $(CONFIG_MTK_CAM_SECURITY_SUPPORT)),y)
 ifeq ($(strip $(CONFIG_MTK_CAM_GENIEZONE_SUPPORT)),y)
 ifeq ($(strip $(CONFIG_MTK_ENABLE_GENIEZONE)),y)
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/geniezone/public
-ccflags-y += -DCMDQ_SECURE_MTEE_SUPPORT
-ccflags-y += -DCMDQ_LATE_INIT_SUPPORT
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/geniezone/public
+subdir-ccflags-y += -DCMDQ_SECURE_MTEE_SUPPORT
+subdir-ccflags-y += -DCMDQ_LATE_INIT_SUPPORT
 obj-y += cmdq_sec_mtee.o
 endif
 else
-ccflags-y += -DCMDQ_SECURE_TEE_SUPPORT
+subdir-ccflags-y += -DCMDQ_SECURE_TEE_SUPPORT
 obj-y += cmdq_sec_gp.o
 endif
 endif
 
 ifeq ($(strip $(CONFIG_MTK_SEC_VIDEO_PATH_SUPPORT)),y)
-ccflags-y += -DCMDQ_SECURE_TEE_SUPPORT
+subdir-ccflags-y += -DCMDQ_SECURE_TEE_SUPPORT
 obj-y += cmdq_sec_gp.o
 endif
 
 # platform dependent definition
-ccflags-y += -DCMDQ_SPECIAL_ESD_PRIORITY
-ccflags-y += -D_CMDQ_DISABLE_MARKER_
+subdir-ccflags-y += -DCMDQ_SPECIAL_ESD_PRIORITY
+subdir-ccflags-y += -D_CMDQ_DISABLE_MARKER_
 
 # driver module
 obj-y += cmdq_record.o

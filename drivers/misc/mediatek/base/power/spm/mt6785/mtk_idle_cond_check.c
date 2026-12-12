@@ -19,7 +19,7 @@
 #include "mtk_spm_internal.h"
 #include "mtk_spm_resource_req.h"
 
-#include <mtk_idle_module_plat.h>
+#include "mtk_idle_module_plat.h"
 /***********************************************************
  * Local definitions
  ***********************************************************/

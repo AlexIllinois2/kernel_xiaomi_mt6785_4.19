@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0
+subdir-ccflags-y += -I$(srctree)/drivers/soc/mediatek/
 #
 # Makefile for the Linux Kernel SOC specific device drivers.
 #

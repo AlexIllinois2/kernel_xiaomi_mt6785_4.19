@@ -7,8 +7,8 @@
 #define _MT_PBM_
 
 /* #include <cust_pmic.h> */
-#include <mtk_pmic.h>
-#include <mtk_mdpm_api.h>
+#include "mtk_pmic.h"
+#include "mtk_mdpm_api.h"
 
 #if defined(DISABLE_DLPT_FEATURE) && !defined(DLPT_FEATURE_SUPPORT)
 #define DISABLE_PBM_FEATURE

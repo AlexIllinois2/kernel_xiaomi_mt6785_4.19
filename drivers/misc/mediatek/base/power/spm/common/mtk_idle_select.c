@@ -16,7 +16,7 @@
 
 #include <mtk_spm_resource_req.h>
 #include <mtk_idle.h>
-#include <mtk_idle_internal.h>
+#include "mtk_idle_internal.h"
 #include <mtk_spm_internal.h> /* mtk_idle_cond_update_state */
 
 

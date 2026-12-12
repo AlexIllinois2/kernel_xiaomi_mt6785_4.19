@@ -43,7 +43,7 @@
 #include <mtk_power_gs_api.h>
 #endif
 
-#include <mtk_idle_internal.h>
+#include "mtk_idle_internal.h"
 #include <mtk_idle_profile.h>
 
 void __attribute__ ((weak)) mtk8250_backup_dev(void)

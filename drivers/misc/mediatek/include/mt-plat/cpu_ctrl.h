@@ -36,7 +36,7 @@ struct cpu_ctrl_data {
 };
 
 #ifdef CONFIG_MTK_CPU_FREQ
-#include <mtk_cpufreq_common_api.h>
+#include "mtk_cpufreq_common_api.h"
 unsigned int __attribute__ ((weak))  mt_cpufreq_get_freq_by_idx(
 	unsigned int cid, int idx) { return 0; }
 #else

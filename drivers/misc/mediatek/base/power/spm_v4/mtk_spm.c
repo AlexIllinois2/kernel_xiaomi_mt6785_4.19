@@ -11,7 +11,7 @@
 #include <linux/delay.h>
 #include <linux/atomic.h>
 
-#include <mtk_spm_early_porting.h>
+#include "mtk_spm_early_porting.h"
 
 #include <mtk_sleep.h>
 #include <mtk_spm_idle.h>
@@ -64,8 +64,8 @@
 
 //#include <trace/events/mtk_events.h>
 
-#include <mtk_lp_sysfs.h>
-#include <mtk_lp_kernfs.h>
+#include "mtk_lp_sysfs.h"
+#include "mtk_lp_kernfs.h"
 #include "mtk_idle_sysfs.h"
 
 int __spmfw_idx = -1;

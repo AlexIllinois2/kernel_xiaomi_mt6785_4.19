@@ -1,4 +1,6 @@
 #
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/vow/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/vow/ver02/
 # Copyright (C) 2020 MediaTek Inc.
 #
 # This program is free software; you can redistribute it and/or modify

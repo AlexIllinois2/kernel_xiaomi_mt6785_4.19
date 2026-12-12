@@ -13,7 +13,7 @@
 #include <linux/regmap.h>
 #include <linux/clk.h>
 
-#include <usb20.h>
+#include "usb20.h"
 #include <musb.h>
 #include <musb_core.h>
 #include <mtk_musb.h>

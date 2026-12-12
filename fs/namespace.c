@@ -1538,6 +1538,7 @@ static int do_umount_root(struct super_block *sb)
 	return ret;
 }
 
+
 static int do_umount(struct mount *mnt, int flags)
 {
 	struct super_block *sb = mnt->mnt.mnt_sb;
@@ -1635,6 +1636,7 @@ out:
 	return retval;
 }
 
+
 /*
  * __detach_mounts - lazily unmount all mounts on the specified dentry
  *
@@ -1678,6 +1680,31 @@ static inline bool may_mount(void)
 {
 	return ns_capable(current->nsproxy->mnt_ns->user_ns, CAP_SYS_ADMIN);
 }
+
+/*
+ * KernelSU compat: 5.9-style path_umount built on 4.19 do_umount.
+ */
+int path_umount(struct path *path, int flags)
+{
+	struct mount *mnt = real_mount(path->mnt);
+	int err;
+
+	if (flags & ~(MNT_FORCE | MNT_DETACH | MNT_EXPIRE | UMOUNT_NOFOLLOW))
+		return -EINVAL;
+	if (!may_mount())
+		return -EPERM;
+	if (path->dentry != path->mnt->mnt_root)
+		return -EINVAL;
+
+	err = mnt_want_write(path->mnt);
+	if (!err) {
+		err = do_umount(mnt, flags);
+		mnt_drop_write(path->mnt);
+	}
+	return err;
+}
+EXPORT_SYMBOL(path_umount);
+
 
 #ifdef	CONFIG_MANDATORY_FILE_LOCKING
 static bool may_mandlock(void)
@@ -1760,6 +1787,24 @@ SYSCALL_DEFINE1(oldumount, char __user *, name)
 }
 
 #endif
+
+static int can_umount(const struct path *path, int flags)
+ {
+	 struct mount *mnt = real_mount(path->mnt);
+	 if (flags & ~(MNT_FORCE | MNT_DETACH | MNT_EXPIRE | UMOUNT_NOFOLLOW))
+		 return -EINVAL;
+	 if (!may_mount())
+		 return -EPERM;
+	 if (path->dentry != path->mnt->mnt_root)
+		 return -EINVAL;
+	 if (!check_mnt(mnt))
+		 return -EINVAL;
+	 if (mnt->mnt.mnt_flags & MNT_LOCKED)
+		 return -EINVAL;
+	 if (flags & MNT_FORCE && !capable(CAP_SYS_ADMIN))
+		 return -EPERM;
+	 return 0;
+ }
 
 static bool is_mnt_ns_file(struct dentry *dentry)
 {
@@ -2244,6 +2289,21 @@ static int do_change_type(struct path *path, int ms_flags)
 	namespace_unlock();
 	return err;
 }
+/*
+ * KernelSU compat: 5.9-style path_mount built on 4.19 do_change_type.
+ * KernelSU only uses this for propagation changes (MS_PRIVATE|MS_REC).
+ */
+int path_mount(const char *dev_name, struct path *path, const char *type_page,
+	       unsigned long flags, void *data_page)
+{
+	if (!may_mount())
+		return -EPERM;
+	if (dev_name || type_page || data_page)
+		return -EINVAL;
+	return do_change_type(path, flags);
+}
+EXPORT_SYMBOL(path_mount);
+
 
 /*
  * do loopback mount.

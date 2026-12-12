@@ -18,6 +18,7 @@
 ifneq ($(CONFIG_MTK_CMDQ), y)
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/video/cmdq_dummy/
 endif
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/ext_disp/mt6785/
 
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/ \
              -I$(srctree)/drivers/misc/mediatek/ext_disp/  \

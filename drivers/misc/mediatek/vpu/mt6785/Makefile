@@ -2,6 +2,9 @@
 #
 # Copyright (c) 2019 MediaTek Inc.
 #
+MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM))
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/vpu/3.0/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/vpu/mt6785/
 
 ccflags-y += -I$(srctree)/drivers/staging/android/mtk_ion
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/emi/$(MTK_PLATFORM)/

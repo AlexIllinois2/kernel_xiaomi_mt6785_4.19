@@ -48,7 +48,8 @@ ccflags-y += -I$(CPUFREQ_ROOT_DIR)/src/mach/$(MTK_PLATFORM)
 include $(srctree)/drivers/misc/mediatek/base/power/cpufreq_v1/src/mach/$(MTK_PLATFORM)/Makefile
 
 
-ccflags-y += \
+subdir-ccflags-y += -I$(CPUFREQ_ROOT_DIR)/src
+subdir-ccflags-y += \
 	-I$(CPUFREQ_ROOT_DIR)/inc \
 	-I$(CPUFREQ_ROOT_DIR)/src/mach/$(MTK_PLATFORM) \
 	-I$(srctree)/drivers/misc/mediatek/include \

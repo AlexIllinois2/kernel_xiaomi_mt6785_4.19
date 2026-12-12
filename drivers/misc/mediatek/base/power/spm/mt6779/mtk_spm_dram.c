@@ -12,7 +12,7 @@
 #include <mtk_dramc.h>
 #endif /* CONFIG_MTK_DRAMC_LEGACY */
 
-#include <mtk_spm_internal.h>
+#include "mtk_spm_internal.h"
 
 int spmfw_idx = -1;
 

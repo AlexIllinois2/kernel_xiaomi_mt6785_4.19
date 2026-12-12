@@ -19,7 +19,7 @@
 #include <mtk_spm_sysfs.h>
 
 #include <mt6779_pwr_ctrl.h>
-#include <mt6779_dbg_fs_common.h>
+#include "mt6779_dbg_fs_common.h"
 #include <mt6779_cond.h>
 #include <mt6779_spm_comm.h>
 

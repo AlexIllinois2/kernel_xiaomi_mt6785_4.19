@@ -9,7 +9,7 @@
 #include <linux/io.h>
 #include <linux/spinlock.h>
 #include <usb20.h>
-#include <musb_debug.h>
+#include "musb_debug.h"
 
 extern bool mtk_usb_power;
 #ifdef CONFIG_MTK_MUSB_PORT0_LOWPOWER_MODE

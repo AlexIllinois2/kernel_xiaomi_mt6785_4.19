@@ -1,4 +1,5 @@
 #
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/mmdvfs/
 # Copyright (C) 2015 MediaTek Inc.
 #
 # This program is free software: you can redistribute it and/or modify

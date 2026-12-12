@@ -14,7 +14,7 @@
 #include <linux/vmalloc.h>
 #include <linux/uaccess.h>
 
-#include <mtk_spm_early_porting.h>
+#include "mtk_spm_early_porting.h"
 
 #include <mt-plat/sync_write.h>
 #include <mtk_sleep.h>
@@ -39,8 +39,8 @@
 #include <mtk_mcdi_api.h>
 #endif
 
-#include <mtk_lp_sysfs.h>
-#include <mtk_lp_kernfs.h>
+#include "mtk_lp_sysfs.h"
+#include "mtk_lp_kernfs.h"
 #include "mtk_idle_sysfs.h"
 
 

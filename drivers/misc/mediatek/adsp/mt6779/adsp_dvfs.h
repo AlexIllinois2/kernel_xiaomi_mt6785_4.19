@@ -9,8 +9,8 @@
 #ifndef __ADSP_DVFS_H__
 #define __ADSP_DVFS_H__
 
-#include <adsp_ipi.h>
-#include <adsp_clk.h>
+#include "adsp_ipi.h"
+#include "adsp_clk.h"
 
 #define ADSP_ITCM_MONITOR               (0)
 #define ADSP_DTCM_MONITOR               (0)

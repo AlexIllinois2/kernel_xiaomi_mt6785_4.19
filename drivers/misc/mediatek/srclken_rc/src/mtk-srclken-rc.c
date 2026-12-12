@@ -16,8 +16,8 @@
 #include <linux/syscore_ops.h>
 
 #include <mtk-srclken-bridge.h>
-#include <mtk-srclken-rc.h>
-#include <mtk-srclken-rc-common.h>
+#include "mtk-srclken-rc.h"
+#include "mtk-srclken-rc-common.h"
 
 bool is_srclken_initiated;
 

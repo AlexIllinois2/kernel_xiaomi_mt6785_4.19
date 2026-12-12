@@ -13,7 +13,7 @@
 #include <linux/random.h>
 #include <asm/setup.h>
 
-#include <mtk_spm_early_porting.h>
+#include "mtk_spm_early_porting.h"
 
 /* TODO: fix */
 #if !defined(SPM_K414_EARLY_PORTING)

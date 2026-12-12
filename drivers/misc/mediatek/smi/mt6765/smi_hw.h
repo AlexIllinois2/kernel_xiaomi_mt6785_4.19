@@ -7,7 +7,7 @@
 #define __SMI_HW_H__
 
 #include <clk-mt6765-pg.h>
-#include <smi_port.h>
+#include "smi_port.h"
 
 static const u32 smi_subsys_to_larbs[NR_SYSS] = {
 

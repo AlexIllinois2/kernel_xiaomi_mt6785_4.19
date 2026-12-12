@@ -13,7 +13,7 @@
 #include <asm/setup.h>
 #include <mt-plat/mtk_secure_api.h>
 
-#include <mtk_spm_early_porting.h>
+#include "mtk_spm_early_porting.h"
 
 #ifdef CONFIG_ARM64
 /* TODO: fix */
@@ -69,7 +69,7 @@
 #include <mtk_hps_internal.h>
 #endif
 
-#include <mtk_spm_sleep_internal.h>
+#include "mtk_spm_sleep_internal.h"
 
 void spm_set_sysclk_settle(void)
 {

@@ -8,7 +8,7 @@
 
 #include <linux/types.h>
 #include <linux/seq_file.h>
-#include <mdla_ioctl.h>
+#include "mdla_ioctl.h"
 
 #define MTK_MDLA_CORE 1
 

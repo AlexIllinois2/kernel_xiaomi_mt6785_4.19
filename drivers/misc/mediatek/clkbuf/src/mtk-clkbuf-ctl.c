@@ -16,8 +16,8 @@
 #include <linux/platform_device.h>
 
 #include <mtk-clkbuf-bridge.h>
-#include <mtk_clkbuf_ctl.h>
-#include <mtk_clkbuf_common.h>
+#include "mtk_clkbuf_ctl.h"
+#include "mtk_clkbuf_common.h"
 
 DEFINE_MUTEX(clk_buf_ctrl_lock);
 

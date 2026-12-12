@@ -43,7 +43,7 @@
 #include <mt-plat/mtk_rtc.h>
 #endif
 
-#include <mtk_idle_internal.h>
+#include "mtk_idle_internal.h"
 #include <mtk_idle_profile.h>
 #include <mtk_spm_dpidle.h>
 #include <mtk_spm_internal.h>

@@ -7,8 +7,8 @@
 #include <linux/of_address.h>
 
 #include <mtk_mcdi_governor.h>
-#include <mtk_mcdi_plat.h>
-#include <mtk_mcdi_reg.h>
+#include "mtk_mcdi_plat.h"
+#include "mtk_mcdi_reg.h"
 #include <mtk_mcdi_mcupm.h>
 #include <mtk_mcdi_api.h>
 #include <mtk_mcdi_util.h>

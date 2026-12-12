@@ -12,9 +12,14 @@
 #
 
 ccflags-y +=	\
+	-I$(srctree)/drivers/misc/mediatek/base/power/ppm_v3/inc \
+	-I$(srctree)/drivers/misc/mediatek/base/power/ppm_v3/src/mach/mt6785 \
+	-I$(srctree)/drivers/misc/mediatek/base/power/include \
+	-I$(srctree)/drivers/misc/mediatek/include \
+	-I$(srctree)/drivers/misc/mediatek/include/mt-plat/mt6785/include \
 	-I$(PPM_ROOT_DIR)/inc \
-	-I$(srctree)/drivers/misc/mediatek/base/power/$(CONFIG_MTK_PLATFORM)/	\
-	-I$(srctree)/drivers/misc/mediatek/thermal/$(CONFIG_MTK_PLATFORM)/inc/	\
+	-I$(srctree)/drivers/misc/mediatek/base/power/$(subst ",,$(CONFIG_MTK_PLATFORM))/	\
+	-I$(srctree)/drivers/misc/mediatek/thermal/$(subst ",,$(CONFIG_MTK_PLATFORM))/inc/	\
 	-I$(srctree)/drivers/misc/mediatek/base/power/include \
 	-I$(srctree)/drivers/gpu/mediatek/gpufreq \
 	-I$(srctree)/drivers/gpu/mediatek/gpufreq/v1/include

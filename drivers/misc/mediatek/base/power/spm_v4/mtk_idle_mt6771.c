@@ -7,7 +7,7 @@
 #include <linux/of_address.h>
 
 #include <mtk_spm_internal.h>
-#include <mtk_idle_internal.h>
+#include "mtk_idle_internal.h"
 //#include <ddp_pwm.h>
 
 #include <mt-plat/mtk_secure_api.h>

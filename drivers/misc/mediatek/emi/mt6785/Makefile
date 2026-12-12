@@ -14,6 +14,7 @@
 UBSAN_SANITIZE := n
 
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/emi
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/emi/mt6785
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/emi/submodule
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/dramc
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/dramc/$(MTK_PLATFORM)

@@ -8,7 +8,7 @@
 #include <linux/of_device.h>
 #include <mtk_dbg_common_v1.h>
 #include <mtk_lpm_module.h>
-#include <mt6779_dbg_fs_common.h>
+#include "mt6779_dbg_fs_common.h"
 
 static int __init mt6779_dbg_init(void)
 {

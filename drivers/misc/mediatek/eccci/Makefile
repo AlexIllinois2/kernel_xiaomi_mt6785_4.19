@@ -21,6 +21,8 @@ $(info MTK_PLATFORM_CCCI := $(MTK_PLATFORM))
 
 ifeq (y, $(filter y, $(CONFIG_MACH_MT6877)))
 MTK_PLATFORM := mt6853
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/hif/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/
 subdir-ccflags-y += -DCCCI_PLATFORM_MT6877
 else ifeq (y, $(filter y, $(CONFIG_MACH_MT6781)))
 MTK_PLATFORM := mt6785
@@ -30,10 +32,11 @@ MTK_PLATFORM := mt6885
 else ifeq (y, $(filter y, $(CONFIG_MACH_MT6833)))
 MTK_PLATFORM := mt6833
 else
-MTK_PLATFORM := $(CONFIG_MTK_PLATFORM)
+MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM))
 endif
 
 ifeq ($(CONFIG_MTK_ECCCI_DRIVER), y)
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/
 CCCI_OBJ=y
 else ifeq ($(CONFIG_MTK_ECCCI_DRIVER), m)
 CCCI_OBJ=m
@@ -48,19 +51,19 @@ $(info CONFIG_MTK_PLATFORM := $(CONFIG_MTK_PLATFORM))
 $(info MTK_PLATFORM := $(MTK_PLATFORM))
 
 
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/inc/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/$(MTK_PLATFORM)
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/ccmni/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/conn_md/include/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/$(MTK_PLATFORM)
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/include
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/scp/include/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/memory-amms
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/inc/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/$(MTK_PLATFORM)
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/ccmni/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/conn_md/include/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/$(MTK_PLATFORM)
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/include
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/scp/include/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/memory-amms
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/
 ifeq ($(CCCI_OBJ), m)
-ccflags-y += -DCCCI_KMODULE_ENABLE
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/hif
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/udc/udc_lib_inc
+subdir-ccflags-y += -DCCCI_KMODULE_ENABLE
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/hif
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/udc/udc_lib_inc
 
 obj-$(CCCI_OBJ) += ccci_md_clk.o
 obj-$(CCCI_OBJ) += ccci_rtc.o
@@ -77,11 +80,11 @@ ccci_md_all-$(CCCI_OBJ) := ccci_core.o ccci_bm.o ccci_modem.o modem_sys1.o \
 		hif/ccci_hif.o hif/ccci_hif_cldma.o
 
 # port start
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/port/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/udc
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/udc/udc_lib_inc
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/conn_md/include/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/clkbuf_v1
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/port/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/udc
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/udc/udc_lib_inc
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/conn_md/include/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/clkbuf_v1
 
 ccci_md_all-$(CCCI_OBJ) += port/port_cfg.o \
 		port/port_char.o \
@@ -98,8 +101,8 @@ ccci_md_all-$(CCCI_OBJ) += port/port_cfg.o \
 		port/ccci_swtp.o
 # port end
 # fsm start
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/fsm/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/scp/$(MTK_PLATFORM)
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/fsm/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/scp/$(MTK_PLATFORM)
 ccci_md_all-$(CCCI_OBJ) += fsm/ccci_fsm.o \
 			fsm/ccci_fsm_ioctl.o \
 			fsm/ccci_fsm_monitor.o \
@@ -113,16 +116,16 @@ ccci_md_all-$(CCCI_OBJ) += fsm/ccci_fsm.o \
 # fsm end
 
 # plat start
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/$(MTK_PLATFORM)
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/include
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/pmic/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/emi_bwl/$(MTK_PLATFORM)
-ccflags-y += -I$(srctree)/drivers/clk/mediatek
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/$(MTK_PLATFORM)
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/base/power/include
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/pmic/
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/emi_bwl/$(MTK_PLATFORM)
+subdir-ccflags-y += -I$(srctree)/drivers/clk/mediatek
 # security objects
 MASP_CORE_DRIVER_DIR := $(srctree)/drivers/misc/mediatek/drivers/masp
 
 ifeq ($(CONFIG_MTK_QOS_SUPPORT), y)
-ccflags-y += -I$(srctree)/drivers/devfreq/
+subdir-ccflags-y += -I$(srctree)/drivers/devfreq/
 endif
 
 ifeq ($(CONFIG_MTK_SECURITY_SW_SUPPORT), y)
@@ -142,10 +145,10 @@ endif
 endif
 
 ifeq ($(CONFIG_MTK_SECURITY_SW_SUPPORT), y)
-ccflags-y  += -DENABLE_MD_IMG_SECURITY_FEATURE
+subdir-ccflags-y  += -DENABLE_MD_IMG_SECURITY_FEATURE
 endif
 ifeq ($(CONFIG_MTK_SEC_MODEM_NVRAM_ANTI_CLONE), y)
-ccflags-y  += -DMTK_SEC_MODEM_NVRAM_ANTI_CLONE
+subdir-ccflags-y  += -DMTK_SEC_MODEM_NVRAM_ANTI_CLONE
 endif
 ccci_md_all-$(CCCI_OBJ) += $(MTK_PLATFORM)/ccci_platform.o $(core_obj) $(mach_obj) $(sec_obj) \
 		$(MTK_PLATFORM)/ap_md_reg_dump.o \

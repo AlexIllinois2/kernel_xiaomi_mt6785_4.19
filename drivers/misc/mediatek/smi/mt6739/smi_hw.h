@@ -7,7 +7,7 @@
 #define __SMI_HW_H__
 
 #include <clk-mt6739-pg.h>
-#include <smi_port.h>
+#include "smi_port.h"
 
 #define SYS_DIS	(SYS_MM0)
 static const u32 smi_subsys_to_larbs[NR_SYSS] = {

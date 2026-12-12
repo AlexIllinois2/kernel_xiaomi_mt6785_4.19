@@ -42,7 +42,7 @@
 #endif
 
 
-#include <mtk_idle_internal.h>
+#include "mtk_idle_internal.h"
 #include <mtk_idle_profile.h>
 
 #ifdef CONFIG_MTK_TINYSYS_SSPM_SUPPORT

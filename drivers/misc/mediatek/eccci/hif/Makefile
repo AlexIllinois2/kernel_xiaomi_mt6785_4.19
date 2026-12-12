@@ -1,4 +1,5 @@
 #
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/eccci/hif/
 # Copyright (C) 2016 MediaTek Inc.
 #
 # This program is free software; you can redistribute it and/or modify

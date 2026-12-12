@@ -4,7 +4,7 @@
  */
 #ifndef _SSPM_RESERVEDMEM_DEFINE_H_
 #define _SSPM_RESERVEDMEM_DEFINE_H_
-#include <sspm_reservedmem.h>
+#include "sspm_reservedmem.h"
 #ifndef _SSPM_MEM_ID_
 #define _SSPM_MEM_ID_
 enum {

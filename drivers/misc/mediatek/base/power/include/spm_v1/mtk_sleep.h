@@ -7,8 +7,8 @@
 #define __MTK_SLEEP_H__
 
 #include <linux/kernel.h>
-#include <mtk_spm.h>
-#include <mtk_spm_sleep.h>
+#include "mtk_spm.h"
+#include "mtk_spm_sleep.h"
 
 extern unsigned int slp_get_wake_reason(void);
 #endif  /* __MTK_SLEEP_H__ */

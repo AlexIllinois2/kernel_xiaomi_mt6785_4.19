@@ -6,7 +6,7 @@
 #ifndef _MTK_VCOREFS_MANAGER_H
 #define _MTK_VCOREFS_MANAGER_H
 
-#include <mtk_vcorefs_governor.h>
+#include "mtk_vcorefs_governor.h"
 #include <mt-plat/mboot_params.h>
 
 extern int is_vcorefs_can_work(void);
