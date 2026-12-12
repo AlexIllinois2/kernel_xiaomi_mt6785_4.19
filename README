@@ -1,6 +1,49 @@
 Linux kernel
 ============
 
+> [!NOTE]
+> ## Begonia (Redmi Note 8 Pro) + KernelSU-Next — 本树说明
+>
+> 这是基于上游 [Saikrishna1504/kernel_xiaomi_mt6785_4.19](https://github.com/Saikrishna1504/kernel_xiaomi_mt6785_4.19) `lineage-23.2` 的修改树，
+> 集成了 **KernelSU-Next v3.4.0-legacy（手动 hook 模式）**，已在 Redmi Note 8 Pro (begonia / MT6785 / 4.19) 上验证可稳定开机、root 正常。
+>
+> ### 相对上游的修改
+>
+> | 类别 | 说明 |
+> |------|------|
+> | 编译修复 | 316 处 `#include <本地头>` → `#include "本地头"`（GCC 不在当前目录找尖括号头文件），另含约 45 处 Makefile `-I` 补路径、`inline` 声明、MDP 重定义防护、`-Werror` 放宽等 |
+> | KernelSU-Next | `drivers/kernelsu/`（legacy 分支源码）；5 个手动 hook：`fs/exec.c`、`fs/open.c`、`fs/read_write.c`、`fs/stat.c`、`kernel/reboot.c`；`fs/namespace.c` + `fs/internal.h` 移植 5.9 风格 `path_umount`；`include/linux/seccomp.h` 补 `filter_count`；`drivers/Kconfig`/`drivers/Makefile` 接线 |
+> | UAPI | `drivers/kernelsu/uapi/supercall.h` 中 `KERNEL_SU_UAPI_VERSION` 提升为 **5**，匹配 KernelSU-Next 管理器 v3.4.2 (33355)，否则管理器显示 "kernel update required" 且隐藏超级用户界面 |
+>
+> 4.19 非 GKI 内核**必须**用 legacy 分支 + 手动 hook；GKI 分支的 kprobe / syscall dispatcher 在此内核上会直接崩溃。
+>
+> ### 本地构建（GCC 13.x aarch64）
+>
+> ```bash
+> sudo apt install gcc-13-aarch64-linux-gnu binutils-aarch64-linux-gnu bc bison flex cpio libssl-dev libelf-dev
+> # 若 gcc-13 未提供无版本号名，需: sudo ln -sf /usr/bin/aarch64-linux-gnu-gcc-13 /usr/bin/aarch64-linux-gnu-gcc
+> bash ci/build.sh            # 产物: boot-ksu-next.img
+> ```
+>
+> 构建要点：
+> - defconfig = `k68v1_64_k419_defconfig` + `arch/arm64/configs/vendor/begonia.config` + KSU fragment（见 `ci/build.sh`）
+> - 必须传 `KSU_VERSION_OVERRIDE=33355`（浅克隆下 Kbuild 的 git 提交计数推导不可靠）；管理器签名 hash/size 已内置于 `drivers/kernelsu/Kbuild`
+> - 打包用 `ci/pack_boot.py`：复用 stock boot 头部（`ci/stock_header.bin`）+ stock ramdisk（`ci/stock_ramdisk.gz`），只替换 kernel 区域（Image.gz-dtb）
+>
+> ### GitHub Actions
+>
+> 推送 `v*` tag（如 `v1.0`）会自动构建并在同名 release 发布 `boot-ksu-next.img`（见 `.github/workflows/build-release.yml`）。
+>
+> ### 刷入
+>
+> ```bash
+> fastboot flash boot boot-ksu-next.img
+> fastboot reboot
+> ```
+>
+> 刷入后安装 [KernelSU-Next 管理器](https://github.com/KernelSU-Next/KernelSU-Next/releases)（v3.4.2+）即可识别。
+
+
 There are several guides for kernel developers and users. These guides can
 be rendered in a number of formats, like HTML and PDF. Please read
 Documentation/admin-guide/README.rst first.

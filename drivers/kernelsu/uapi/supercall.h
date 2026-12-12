@@ -9,7 +9,10 @@
 // 2: allowlist v4 root profile flags
 // 3: scoped su-session driver fd
 // 4: add KSU_GET_INFO_FLAG_BUNDLED
-#define KERNEL_SU_UAPI_VERSION 4
+// Bumped to 5 on this tree: KernelSU-Next manager v3.4.2 (33355) requires
+// kernelUAPI >= 5, otherwise it shows "kernel update required" and hides the
+// superuser UI. Verified on device (TS9 byte-patch equivalent).
+#define KERNEL_SU_UAPI_VERSION 5
 
 /* Magic numbers for reboot hook to install fd */
 #define KSU_INSTALL_MAGIC1 0xDEADBEEF
