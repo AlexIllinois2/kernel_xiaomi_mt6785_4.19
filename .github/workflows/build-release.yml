@@ -1,0 +1,42 @@
+name: Build boot-ksu-next.img
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex cpio libssl-dev libelf-dev \
+            gcc-13-aarch64-linux-gnu binutils-aarch64-linux-gnu
+          sudo ln -sf /usr/bin/aarch64-linux-gnu-gcc-13 /usr/bin/aarch64-linux-gnu-gcc
+          aarch64-linux-gnu-gcc --version | head -1
+
+      - name: Build kernel and pack boot.img
+        run: bash ci/build.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-ksu-next
+          path: boot-ksu-next.img
+          if-no-files-found: error
+
+      - name: Publish release (tag builds only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: boot-ksu-next.img
+          fail_on_unmatched_files: true

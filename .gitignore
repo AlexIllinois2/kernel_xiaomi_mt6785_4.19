@@ -135,3 +135,6 @@ all.config
 # kernel build output
 out/
 boot-ksu-next.img
+
+# allow GitHub Actions workflow (kernel .gitignore's '.*' excludes dotfiles)
+!.github
