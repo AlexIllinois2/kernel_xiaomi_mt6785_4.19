@@ -15,23 +15,9 @@ cd "$REPO_ROOT"
 echo "==> Toolchain"
 aarch64-linux-gnu-gcc --version | head -1
 
-echo "==> defconfig: k68v1_64_k419 + vendor/begonia.config + KSU fragment"
-make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- k68v1_64_k419_defconfig
-cat arch/arm64/configs/vendor/begonia.config >> "$OUT/.config"
-cat >> "$OUT/.config" <<'EOF'
-# KernelSU-Next (legacy, manual hooks)
-CONFIG_KSU=y
-CONFIG_KSU_MANUAL_HOOK=y
-# CONFIG_KSU_DEBUG is not set
-# CONFIG_KSU_KPROBES_HOOK is not set
-
-# Begonia = MT6785. The base defconfigs default to MT6768; without these
-# overrides MTK drivers build the wrong platform dir and fail.
-# CONFIG_MACH_MT6768 is not set
-CONFIG_MACH_MT6785=y
-CONFIG_MTK_PLATFORM="mt6785"
-CONFIG_MTK_LPM_MODULE_NAME="mt6785"
-EOF
+echo "==> Config: ci/begonia_ksu_base.config (proven on-device build config) + olddefconfig"
+mkdir -p "$OUT"
+cp ci/begonia_ksu_base.config "$OUT/.config"
 make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
 
 echo "==> Sanity: platform / KSU config"

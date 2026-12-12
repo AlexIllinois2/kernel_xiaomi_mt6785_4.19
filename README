@@ -26,7 +26,7 @@ Linux kernel
 > ```
 >
 > 构建要点：
-> - defconfig = `k68v1_64_k419_defconfig` + `arch/arm64/configs/vendor/begonia.config` + KSU fragment（见 `ci/build.sh`）
+> - 配置 = `ci/begonia_ksu_base.config`（实测可编译上机的完整配置，含 MT6785 平台、MT6359 PMIC、KSU manual hook 等）+ `olddefconfig`。注意基座 defconfig（k68v1/k69v1）默认是 MT6768 平台，直接用会编错平台目录
 > - 必须传 `KSU_VERSION_OVERRIDE=33355`（浅克隆下 Kbuild 的 git 提交计数推导不可靠）；管理器签名 hash/size 已内置于 `drivers/kernelsu/Kbuild`
 > - 打包用 `ci/pack_boot.py`：复用 stock boot 头部（`ci/stock_header.bin`）+ stock ramdisk（`ci/stock_ramdisk.gz`），只替换 kernel 区域（Image.gz-dtb）
 >
